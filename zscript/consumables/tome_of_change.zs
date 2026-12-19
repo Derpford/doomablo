@@ -102,7 +102,16 @@ class TomeOfChange : RwStoredConsumable {
 			plr.A_Print("This flask can't be altered");
 			return false;
 		}
-		plr.A_Print("You shouldn't see this line, report it please.");
+		if (usedOn is "RwTurretItem") {
+			[affixToRemove, newAffix] = RwTurretItem(usedOn).replaceRandomAffixWithRandomAffix();
+			if (affixToRemove) {
+				printUseResultMessage("sentry", affixToRemove, newAffix);
+				return true;
+			}
+			plr.A_Print("This sentry can't be altered");
+			return false;
+		}
+		plr.A_Print("ToC error: you shouldn't see this line, report it please.");
 		return false;
 	}
 
